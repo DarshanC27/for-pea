@@ -355,6 +355,12 @@ if(l){a.href=l;a.style.display='';$('num').textContent='or message +'+INFO.phone
 else{a.style.display='none';$('num').innerHTML='WhatsApp button appears once a number is added: '+val('phone')}
 }
 LABEL.phone='your WhatsApp number';
+/* save her answer: sent to a private relay, collected into a private GitHub repo */
+const REPLY_TOPIC='pea-b794rvupo5byrtjqq196kjcr';
+function record(answer){
+const t=new Date().toISOString(),body=JSON.stringify({answer,at:t,zone:Intl.DateTimeFormat().resolvedOptions().timeZone||''});
+try{fetch('https://ntfy.sh/'+REPLY_TOPIC,{method:'POST',body,headers:{'Title':'Pea replied: '+answer},keepalive:true}).catch(()=>{})}catch(e){}
+}
 function promise(){
 if(promised)return;promised=true;cancelAnimationFrame(raf);hold.style.setProperty('--p',1);
 $('pinky').classList.add('hook');$('hookSpark').classList.remove('hide');
@@ -363,7 +369,7 @@ hold.querySelector('span').textContent='Promised';hold.disabled=true;
 $('zone').style.display='none';
 $('afterMsg').textContent='No take-backs. See you on 8 April, Pea.';
 setWA("Pinky promise, I'll be there on 8 April!");
-$('after').classList.add('show');confetti();snap();
+$('after').classList.add('show');confetti();snap();record('Pinky promise: I will be there');
 }
 function tick(){const p=Math.min(1,(performance.now()-t0)/1600);hold.style.setProperty('--p',p);if(p>=1)promise();else raf=requestAnimationFrame(tick)}
 function start(e){if(promised)return;e.preventDefault();t0=performance.now();raf=requestAnimationFrame(tick)}
@@ -384,7 +390,7 @@ nope.textContent=tries===1?'Are you sure?':'Really really?';
 zone.style.display='none';
 $('afterMsg').textContent="Okay, okay. That's alright, Pea. You'll still be the first person I tell about it.";
 setWA("I can't make it on 8 April, but I'm cheering for you!");
-$('wa').textContent='Send a message';
+$('wa').textContent='Send a message';record('Cannot make it');
 $('after').classList.add('show');
 }
 });
